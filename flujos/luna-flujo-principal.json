@@ -648,7 +648,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const c = $('Preparar consulta').first().json;\nconst e = $input.first().json;\nlet nodo = 'entrada', mensaje_error = 'Mensaje vacío o demasiado largo';\nif (c.valida) {\n  nodo = $('Alex').isExecuted ? 'Alex' : 'Leer productos';\n  mensaje_error = String(e.error?.message || e.error || e.message || 'Error sin detalle').slice(0, 300);\n}\nconst tipo_error = !c.valida ? 'entrada_invalida'\n  : /time.?out|timed out|ETIMEDOUT/i.test(mensaje_error) ? 'demora'\n  : /parse|format|schema|output/i.test(mensaje_error) ? 'respuesta_invalida'\n  : 'servicio_no_disponible';\nreturn [{ json: { fecha: c.fecha, nodo, tipo_error, mensaje_error, canal: c.canal, nombre_cliente: c.nombre_cliente } }];"
+        "jsCode": "const c = $('Preparar consulta').first().json;\nconst e = $input.first().json;\nlet nodo = 'entrada', mensaje_error = 'Mensaje vacío o demasiado largo';\nif (c.valida) {\n  nodo = $('Alex').isExecuted ? 'Alex' : 'Leer productos';\n  mensaje_error = String(e.error?.message || e.error || e.message || 'Error sin detalle').slice(0, 300);\n}\nconst tipo_error = !c.valida ? 'entrada_invalida'\n  : /time.?out|timed out|ETIMEDOUT/i.test(mensaje_error) ? 'demora'\n  : /parse|format|schema|output/i.test(mensaje_error) ? 'respuesta_invalida'\n  : 'servicio_no_disponible';\nreturn [{ json: { fecha: c.fecha, nodo, tipo_error, mensaje_error, canal: c.canal, nombre_cliente: c.nombre_cliente, contacto: c.contacto, mensaje: c.mensaje.slice(0, 1000) } }];"
       },
       "id": "68f48430-323a-4e85-8eea-c87f4d9431db",
       "name": "Armar error",
