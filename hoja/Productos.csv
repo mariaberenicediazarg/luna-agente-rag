@@ -1,0 +1,11 @@
+producto,precio_ars,talles,colores,stock,plazo_entrega,notas
+Campera de abrigo,45000,"S, M, L, XL","azul, negro",Disponible,inmediato,
+Remera de trabajo,12000,"S, M, L, XL","blanco, azul, gris",Disponible,inmediato,
+Chomba,16000,"S, M, L, XL, XXL","azul, negro, gris",Disponible,inmediato,
+Camisa de trabajo,24000,"38, 40, 42, 44, 46","beige, azul",Disponible,inmediato,
+Pantalón cargo,32000,"38, 40, 42, 44, 46, 48","azul, negro, beige",Disponible,inmediato,
+Bombacha de campo,30000,"38, 40, 42, 44, 46","verde, beige",Consultar,,
+Buzo polar,28000,"M, L, XL, XXL","negro, azul",Disponible,inmediato,
+Botín de seguridad,68000,"39, 40, 41, 42, 43, 44, 45","negro, marrón",Disponible,inmediato,
+Zapato de trabajo,59000,"39, 40, 41, 42, 43, 44",negro,Consultar,,
+Chaleco reflectivo,,"único","amarillo, naranja",Disponible,inmediato,sin precio cargado

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Luna Indumentaria - Consultas</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f3f4f6; color: #111; margin: 0; padding: 32px 16px; }
+  main { max-width: 440px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 12px #0001; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+  button { margin-top: 16px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #1e3a8a; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  #respuesta { margin-top: 16px; padding: 12px; border-radius: 8px; background: #eef2ff; white-space: pre-wrap; display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Luna Indumentaria — Hacé tu consulta</h1>
+  <form id="f">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" maxlength="80">
+    <label for="contacto">Teléfono o correo</label>
+    <input id="contacto" name="contacto" maxlength="80">
+    <label for="mensaje">Consulta</label>
+    <textarea id="mensaje" name="mensaje" rows="4" maxlength="1000"></textarea>
+    <button id="enviar">Enviar consulta</button>
+  </form>
+  <div id="respuesta" role="status"></div>
+</main>
+<script>
+const URL_N8N = 'http://127.0.0.1:5678/webhook/luna-consulta';
+const f = document.getElementById('f'), caja = document.getElementById('respuesta'), boton = document.getElementById('enviar');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  boton.disabled = true;
+  caja.style.display = 'block';
+  caja.textContent = 'Enviando…';
+  try {
+    // Sin cabecera propia: el navegador lo manda como formulario simple
+    const r = await fetch(URL_N8N, { method: 'POST', body: new URLSearchParams(new FormData(f)) });
+    if (!r.ok) throw new Error('n8n respondió ' + r.status);
+    caja.textContent = (await r.json()).respuesta;
+  } catch (err) {
+    caja.textContent = 'No pudimos enviar la consulta. ' + err.message;
+  } finally {
+    boton.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Luna Indumentaria: compras mayoristas
+
+## Desde qué cantidad es mayorista
+Se considera compra mayorista a partir de 10 prendas, iguales o combinadas.
+
+## Quién cotiza
+Las cotizaciones mayoristas las hace el dueño. El asistente no informa precios ni descuentos mayoristas.
+
+## Datos necesarios para cotizar
+Nombre de contacto, empresa, prendas, talles, colores, cantidad de cada una, qué tipo de personalización quieren, cuántas se personalizan y fecha en que se necesitan.
+
+## Tipos de personalización
+Hacemos todo tipo de personalización: bordado, serigrafía, DTF, entre otras. Se le pregunta al cliente qué tipo quiere en cada prenda. Si prefiere que le recomendemos, se define en la reunión o llamada.
+
+## Pedidos menores al mínimo
+Si la cantidad es menor a 10 prendas, una persona del equipo revisa el pedido.
+
+## Llamadas y reuniones
+Las empresas pueden pedir una llamada o una reunión en nuestra oficina, de lunes a viernes de 9:00 a 12:00. Cada turno dura 30 minutos y lo confirma el dueño.

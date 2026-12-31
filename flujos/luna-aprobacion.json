@@ -1,0 +1,121 @@
+{
+  "name": "Luna - Aprobación",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "87463d0d-be85-440d-b18d-70de19045179",
+      "name": "Recibir revision",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -272,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "tu-correo@example.com",
+        "subject": "=Revisar respuesta para {{ $json.nombre_cliente }}",
+        "message": "=Consulta: {{ $json.mensaje }}\n\nRespuesta sugerida por Alex:\n{{ $json.detalle || '(sin respuesta)' }}\n\nCategoría: {{ $json.categoria }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "id": "a1543c2e-a5a5-4472-a5e6-2ab7e63e9baa",
+      "name": "Pedir Aprobar o Rechazar",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -32,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $('Recibir revision').first().json;\nconst ok = $input.first().json.data?.approved === true;\nreturn [{ json: {\n  fecha: new Date().toISOString(), canal: d.canal, nombre_cliente: d.nombre_cliente, contacto: d.contacto, mensaje: d.mensaje,\n  tipo_cliente: d.tipo_cliente, categoria: d.categoria, accion: d.accion, enviado_automaticamente: false,\n  estado_revision: ok ? 'aprobado (envío simulado)' : 'rechazado',\n  detalle: d.detalle\n} }];"
+      },
+      "id": "afb708be-5420-4b3f-baeb-aee7cf0328c0",
+      "name": "Armar resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Registro",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "5739ab03-eb25-4569-bf16-5a4ce32d23c1",
+      "name": "Guardar resultado",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        16
+      ]
+    }
+  ],
+  "connections": {
+    "Recibir revision": {
+      "main": [
+        [
+          {
+            "node": "Pedir Aprobar o Rechazar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedir Aprobar o Rechazar": {
+      "main": [
+        [
+          {
+            "node": "Armar resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar resultado": {
+      "main": [
+        [
+          {
+            "node": "Guardar resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
